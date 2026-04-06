@@ -1,0 +1,148 @@
+.slot {
+  flex-shrink: 0;
+  width: var(--card-width);
+  margin-right: var(--card-gap);
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--rarity-glow);
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), var(--rarity-glow);
+    filter: brightness(1.1);
+    z-index: 10;
+  }
+}
+
+.slotNew {
+  animation: slotExpand 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    glowFadeIn 0.35s ease-out both;
+}
+
+@keyframes slotExpand {
+  from {
+    width: 0;
+    margin-right: 0;
+  }
+
+  to {
+    width: var(--card-width);
+    margin-right: var(--card-gap);
+  }
+}
+
+.card {
+  width: var(--card-width);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.cardNew {
+  animation: dropIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes dropIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes glowFadeIn {
+  from {
+    box-shadow: none;
+    opacity: 0;
+  }
+
+  to {
+    box-shadow: var(--rarity-glow);
+    opacity: 1;
+  }
+}
+
+.common {
+  --rarity-glow: 0 0 10px rgba(176, 176, 176, 0.25);
+
+  .imageWrap {
+    background: linear-gradient(180deg, rgba(176, 176, 176, 0.15) 0%, transparent 100%);
+  }
+}
+
+.rare {
+  --rarity-glow: 0 0 12px rgba(75, 123, 236, 0.35);
+
+  .imageWrap {
+    background: linear-gradient(180deg, rgba(75, 123, 236, 0.2) 0%, transparent 100%);
+  }
+}
+
+.epic {
+  --rarity-glow: 0 0 14px rgba(165, 94, 234, 0.4);
+
+  .imageWrap {
+    background: linear-gradient(180deg, rgba(165, 94, 234, 0.25) 0%, transparent 100%);
+  }
+}
+
+.legendary {
+  --rarity-glow: 0 0 16px rgba(247, 183, 49, 0.45);
+
+  .imageWrap {
+    background: linear-gradient(180deg, rgba(247, 183, 49, 0.25) 0%, transparent 100%);
+  }
+}
+
+.covert {
+  --rarity-glow: 0 0 18px rgba(235, 59, 90, 0.5);
+
+  .imageWrap {
+    background: linear-gradient(180deg, rgba(235, 59, 90, 0.3) 0%, transparent 100%);
+  }
+}
+
+.imageWrap {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.image {
+  max-width: 90%;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.info {
+  padding: 8px 10px;
+}
+
+.name {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.price {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 3px;
+}
